@@ -20,13 +20,25 @@ Snake.exe: $(APP_OBJECTS) $(DATA_LIBS)
 	$(CXX) $(CXXFLAGS) -o $@ $(APP_OBJECTS) $(DATA_LIBS)
 
 $(OBJ_DIR):
+ifeq ($(OS),Windows_NT)
+	if not exist "$@" mkdir "$@"
+else
 	mkdir -p $@
+endif
 
 $(LIB_DIR):
+ifeq ($(OS),Windows_NT)
+	if not exist "$@" mkdir "$@"
+else
 	mkdir -p $@
+endif
 
 $(JSON_HEADER):
+ifeq ($(OS),Windows_NT)
+	if not exist "$(dir $@)" mkdir "$(dir $@)"
+else
 	mkdir -p $(dir $@)
+endif
 	curl -L --fail --silent --show-error --output $@ $(JSON_URL)
 
 $(OBJ_DIR)/score_storage.o: $(JSON_HEADER)
@@ -38,4 +50,9 @@ $(LIB_DIR)/lib%.a: $(OBJ_DIR)/%.o | $(LIB_DIR)
 	$(AR) rcs $@ $<
 
 clean:
+ifeq ($(OS),Windows_NT)
+	if exist build rmdir /s /q build
+	if exist Snake.exe del /q Snake.exe
+else
 	rm -rf build Snake.exe
+endif
