@@ -18,6 +18,7 @@ SnakeGame este o versiune de consolă a jocului Snake, scrisă în C++17. Proiec
 
 ## Dependențe
 
+- Visual Studio Code, recomandat ca mediu de dezvoltare
 - GNU C++17 (MinGW-w64 pe Windows)
 - GNU Make
 - utilitarul `ar`, inclus în distribuția MinGW-w64
@@ -35,7 +36,7 @@ make
 ./Snake.exe
 ```
 
-În Windows, lansează `Snake.exe` din PowerShell sau Command Prompt. `make` construiește bibliotecile statice `libpoint.a`, `libapple.a`, `libboard.a`, `libsnake.a` și `libscore_storage.a` în `build/lib`, apoi le leagă în executabil. `make clean` șterge fișierele generate.
+În Windows, din terminalul MinGW, rulează `mingw32-make clean` și `mingw32-make`, apoi pornește `Snake.exe`. Dacă distribuția MinGW folosește numele `make`, poți rula comenzile `make clean` și `make`. Build-ul creează bibliotecile statice `libpoint.a`, `libapple.a`, `libboard.a`, `libsnake.a` și `libscore_storage.a` în `build/lib`, apoi le leagă în executabil. Comanda `clean` șterge fișierele generate.
 
 Pentru a genera documentația API, rulează `doxygen Doxyfile`; rezultatul apare în `docs/html`.
 
