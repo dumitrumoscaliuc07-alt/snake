@@ -8,6 +8,7 @@
 #include <functional>
 #include <iostream>
 #include <iterator>
+#include <memory>
 #include <string>
 #include <thread>
 #include <vector>
@@ -87,7 +88,7 @@ bool TryReadKey(char& key)
 
 GameEngine::GameEngine()
     : _board(40, 20), _snake(Point(10, 10)), _apple(Point(20, 10)),
-      _direction(Direction::Right), _painter(new Painter()), _gameOver(false), _score(0)
+      _direction(Direction::Right), _painter(std::make_unique<Painter>()), _gameOver(false), _score(0)
 {
 }
 
