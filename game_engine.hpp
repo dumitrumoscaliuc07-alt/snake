@@ -39,6 +39,7 @@ public:
     GameEngine();
     /** Inițializează generatorul aleator și poziția mărului. */
     void Init();
-    /** Rulează jocul până la coliziune sau până când jucătorul iese. */
+    /** Mișcă șarpele automat și citește continuu comenzile jucătorului. */
     void Run();
 };
+
