@@ -28,10 +28,15 @@ class GameEngine {
     int _score;
     ScoreStorage _scoreStorage;
 
+    /** Desenează tabla, șarpele, mărul și scorul curent. */
     void Draw();
+    /** Preia fără blocare o comandă de direcție sau de ieșire. */
     void ReadInput();
+    /** Mută șarpele și verifică mărul și coliziunile. */
     void Update();
+    /** Alege o poziție liberă pentru măr. */
     void PlaceApple();
+    /** Salvează și afișează scorurile maxime. */
     void RecordScore();
 
 public:
