@@ -1,0 +1,17 @@
+# C++ build output
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+*.so
+build/
+
+# Visual Studio and editor files
+.vs/
+.vscode/
+*.suo
+*.user
+
+# Game data generated while playing
+scores.json
