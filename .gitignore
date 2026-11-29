@@ -1,0 +1,19 @@
+# C++ build output
+*.o
+*.obj
+*.exe
+*.dll
+*.a
+*.so
+build/
+docs/html/
+
+# Visual Studio and editor files
+.vs/
+.vscode/
+*.suo
+*.user
+
+# Game data generated while playing
+scores.json
+third_party/nlohmann_json/include/nlohmann/json.hpp

@@ -1,57 +1,42 @@
-﻿# Snake
+# SnakeGame — Laboratorul 06
+
+**Autor:** Dumitru Moscaliuc
+
+**An:** 2026
 
 ## Descrierea proiectului
 
-Snake este un joc clasic realizat în limbajul C++ și destinat rulării în consolă.
-
-Jucătorul controlează o șarpelui care se deplasează pe teren și trebuie să mănânce hrana. Pentru fiecare hrană consumată, lungimea șarpelui și scorul cresc.
+SnakeGame este o versiune de consolă a jocului Snake, scrisă în C++17. Proiectul separă poziția, tabla, mărul, șarpele, desenarea și motorul jocului în clase și module proprii. Clasele de date sunt construite în biblioteci statice, iar scorurile maxime sunt citite și scrise ca JSON folosind [nlohmann/json 3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0). Makefile descarcă antetul oficial la prima construire; versiunea, suma de control și licența sunt documentate în `third_party/nlohmann_json`.
 
 ## Regulile jocului
 
-- Șarpele se deplasează pe terenul de joc.
-- Controlul se realizează cu tastele W, A, S și D.
-- W - deplasare în sus.
-- S - deplasare în jos.
-- A - deplasare la stânga.
-- D - deplasare la dreapta.
-- Pentru fiecare hrană consumată se primește un punct.
-- Dacă șarpele lovește marginea terenului, jocul se termină.
-- Scopul jocului este obținerea unui scor cât mai mare.
+- Șarpele se deplasează automat. Schimbă direcția apăsând `W`, `A`, `S` sau `D` fără Enter.
+- Mănâncă mărul (`*`) pentru a obține un punct și a crește șarpele.
+- Jocul se încheie dacă șarpele lovește marginea tablei sau propriul corp.
+- Apasă `Q` pentru a ieși.
+- Cele mai bune zece scoruri distincte sunt păstrate în `scores.json`.
 
-## Structuri de date
+## Dependențe
 
-### Position
+- Visual Studio Code, recomandat ca mediu de dezvoltare
+- GNU C++17 (MinGW-w64 pe Windows)
+- GNU Make
+- utilitarul `ar`, inclus în distribuția MinGW-w64
+- `curl`, pentru descărcarea antetului JSON la prima construire
+- Doxygen, opțional, pentru generarea documentației HTML
+- [nlohmann/json 3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0), utilizată sub licența MIT
 
-Structura `Position` memorează poziția unui element pe terenul de joc.
+## Construirea și rularea
 
-- `x` - coordonata orizontală.
-- `y` - coordonata verticală.
+Din directorul proiectului, rulează:
 
-### Direction
+```sh
+make clean
+make
+./Snake.exe
+```
 
-Enumerarea `Direction` stabilește direcția de deplasare a șarpelui:
+În Windows, din terminalul MinGW, rulează `mingw32-make clean` și `mingw32-make`, apoi pornește `Snake.exe`. Dacă distribuția MinGW folosește numele `make`, poți rula comenzile `make clean` și `make`. Build-ul creează bibliotecile statice `libpoint.a`, `libapple.a`, `libboard.a`, `libsnake.a` și `libscore_storage.a` în `build/lib`, apoi le leagă în executabil. Comanda `clean` șterge fișierele generate.
 
-- `Up` - sus
-- `Down` - jos
-- `Left` - stânga
-- `Right` - dreapta
+Pentru a genera documentația API, rulează `doxygen Doxyfile`; rezultatul apare în `docs/html`.
 
-### std::deque<Position>
-
-Containerul `std::deque<Position>` este utilizat pentru memorarea segmentelor șarpelui.
-
-Acesta permite adăugarea rapidă a unui nou cap și eliminarea segmentului din coadă.
-
-## Componentele proiectului
-
-- `GameEngine.hpp` - definește structurile și elementele principale ale motorului jocului.
-- `Renderer.hpp` - definește componenta responsabilă de afișarea jocului.
-- `Listener.hpp` - definește componenta responsabilă de preluarea comenzilor utilizatorului.
-- `main.cpp` - conține punctul de pornire al aplicației.
-
-## Tehnologii utilizate
-
-- C++
-- Visual Studio 2022
-- Git
-- GitHub
