@@ -10,7 +10,7 @@ SnakeGame este o versiune de consolă a jocului Snake, scrisă în C++17. Proiec
 
 ## Regulile jocului
 
-- Controlează șarpele cu `W`, `A`, `S` sau `D` și apasă Enter după fiecare mutare.
+- Șarpele se deplasează automat. Schimbă direcția apăsând `W`, `A`, `S` sau `D` fără Enter.
 - Mănâncă mărul (`*`) pentru a obține un punct și a crește șarpele.
 - Jocul se încheie dacă șarpele lovește marginea tablei sau propriul corp.
 - Apasă `Q` pentru a ieși.
@@ -38,3 +38,4 @@ make
 În Windows, lansează `Snake.exe` din PowerShell sau Command Prompt. `make` construiește bibliotecile statice `libpoint.a`, `libapple.a`, `libboard.a`, `libsnake.a` și `libscore_storage.a` în `build/lib`, apoi le leagă în executabil. `make clean` șterge fișierele generate.
 
 Pentru a genera documentația API, rulează `doxygen Doxyfile`; rezultatul apare în `docs/html`.
+
