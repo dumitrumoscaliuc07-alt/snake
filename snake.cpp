@@ -1,5 +1,7 @@
 #include "snake.hpp"
 
+#include <algorithm>
+
 Snake::Snake() : Snake(Point(10, 10)) {}
 
 Snake::Snake(const Point& position)
@@ -27,7 +29,7 @@ void Snake::Move(Direction direction)
         break;
     }
 
-    _body.insert(_body.begin(), head);
+    _body.push_front(head);
     if (!_body.empty()) {
         _body.pop_back();
     }
@@ -43,19 +45,14 @@ Point Snake::GetPosition() const
     return _body.empty() ? Point() : _body.front();
 }
 
-const std::vector<Point>& Snake::GetBody() const
+const std::deque<Point>& Snake::GetBody() const
 {
     return _body;
 }
 
 bool Snake::IsAt(const Point& position) const
 {
-    for (std::vector<Point>::const_iterator it = _body.begin(); it != _body.end(); ++it) {
-        if (it->x == position.x && it->y == position.y) {
-            return true;
-        }
-    }
-    return false;
+    return std::find(_body.begin(), _body.end(), position) != _body.end();
 }
 
 void Snake::Eat(const Apple& apple)

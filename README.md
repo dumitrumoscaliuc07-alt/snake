@@ -1,6 +1,6 @@
-# SnakeGame — Laboratorul 02
+# SnakeGame — Laboratorul 04
 
-Proiectul dezvoltă jocul Snake în C++ prin clase separate pentru poziție, tablă, măr, șarpe, desenare și motorul jocului. Această ramură adaugă implementările `.cpp`, punctul de intrare și construirea aplicației cu GNU Make.
+Proiectul dezvoltă jocul Snake în C++ prin clase separate pentru poziție, tablă, măr, șarpe, desenare și motorul jocului. Această etapă folosește containere STL, fluxuri, `std::string`, `std::unique_ptr` și algoritmi STL. Scorurile sunt păstrate în `scores.txt`.
 
 ## Reguli și comenzi
 
@@ -11,7 +11,7 @@ Proiectul dezvoltă jocul Snake în C++ prin clase separate pentru poziție, tab
 
 ## Construire și rulare
 
-Necesită GNU Make și un compilator GNU C++ (MinGW-w64 pe Windows).
+Necesită GNU Make și un compilator GNU C++17 (MinGW-w64 pe Windows).
 
 ```sh
 make clean

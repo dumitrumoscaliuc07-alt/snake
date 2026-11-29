@@ -1,13 +1,13 @@
 #pragma once
 
-#include <vector>
+#include <deque>
 
 #include "apple.hpp"
 #include "direction.hpp"
 #include "point.hpp"
 
 class Snake {
-    std::vector<Point> _body;
+    std::deque<Point> _body;
 
 public:
     Snake();
@@ -15,7 +15,7 @@ public:
     void Move(Direction direction);
     int GetSize() const;
     Point GetPosition() const;
-    const std::vector<Point>& GetBody() const;
+    const std::deque<Point>& GetBody() const;
     bool IsAt(const Point& position) const;
     void Eat(const Apple& apple);
 };

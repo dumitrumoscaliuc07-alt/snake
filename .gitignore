@@ -15,3 +15,4 @@ build/
 
 # Game data generated while playing
 scores.json
+scores.txt

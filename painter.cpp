@@ -2,17 +2,14 @@
 
 #include <iostream>
 
-void Painter::DrawImage(Point topLeft, Point bottomRight, char** image)
+void Painter::DrawImage(const std::vector<std::string>& image)
 {
-    for (int y = topLeft.y; y < bottomRight.y; ++y) {
-        for (int x = topLeft.x; x < bottomRight.x; ++x) {
-            std::cout << image[y][x];
-        }
-        std::cout << '\n';
+    for (const std::string& row : image) {
+        std::cout << row << '\n';
     }
 }
 
-void Painter::WriteText(Point, char* text)
+void Painter::WriteText(const Point&, const std::string& text)
 {
     std::cout << text;
 }
