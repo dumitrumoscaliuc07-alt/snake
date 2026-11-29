@@ -1,4 +1,4 @@
-﻿# Prompts - Laboratorul 01
+# Prompts - Laboratorul 01
 
 ## Utilizarea inteligenței artificiale
 
