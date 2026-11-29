@@ -4,11 +4,11 @@
 #include <cstdlib>
 #include <ctime>
 #include <algorithm>
-#include <fstream>
 #include <functional>
 #include <iostream>
 #include <iterator>
 #include <string>
+#include <vector>
 
 namespace {
 bool IsOpposite(Direction first, Direction second)
@@ -29,7 +29,6 @@ GameEngine::GameEngine()
 void GameEngine::Init()
 {
     std::srand(static_cast<unsigned int>(std::time(0)));
-    LoadScores();
     PlaceApple();
 }
 
@@ -133,36 +132,17 @@ void GameEngine::PlaceApple()
     _apple = Apple(position);
 }
 
-void GameEngine::LoadScores()
-{
-    std::ifstream input("scores.txt");
-    _highScores.assign(std::istream_iterator<int>(input), std::istream_iterator<int>());
-    std::sort(_highScores.begin(), _highScores.end(), std::greater<int>());
-    _highScores.erase(std::unique(_highScores.begin(), _highScores.end()), _highScores.end());
-    if (_highScores.size() > 10) {
-        _highScores.resize(10);
-    }
-}
-
 void GameEngine::RecordScore()
 {
-    if (_score <= 0 || std::find(_highScores.begin(), _highScores.end(), _score) != _highScores.end()) {
+    if (!_scoreStorage.SaveScore(_score)) {
+        std::cout << "Nu s-a putut salva scorul in scores.json.\n";
         return;
     }
 
-    const std::vector<int> previous = _highScores;
-    _highScores.push_back(_score);
-    std::sort(_highScores.begin(), _highScores.end(), std::greater<int>());
-    _highScores.erase(std::unique(_highScores.begin(), _highScores.end()), _highScores.end());
-    if (_highScores.size() > 10) {
-        _highScores.resize(10);
+    const std::vector<int> scores = _scoreStorage.Load();
+    if (!scores.empty()) {
+        std::cout << "Scoruri maxime: ";
+        std::copy(scores.begin(), scores.end(), std::ostream_iterator<int>(std::cout, " "));
+        std::cout << '\n';
     }
-
-    const bool unchanged = std::equal(previous.begin(), previous.end(), _highScores.begin(), _highScores.end());
-    if (unchanged) {
-        return;
-    }
-
-    std::ofstream output("scores.txt");
-    std::copy(_highScores.begin(), _highScores.end(), std::ostream_iterator<int>(output, "\n"));
 }

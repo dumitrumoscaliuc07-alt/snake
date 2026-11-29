@@ -15,4 +15,4 @@ build/
 
 # Game data generated while playing
 scores.json
-scores.txt
+third_party/nlohmann_json/include/nlohmann/json.hpp

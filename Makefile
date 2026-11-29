@@ -1,17 +1,41 @@
 CXX ?= g++
+AR ?= ar
+CPPFLAGS ?= -Ithird_party/nlohmann_json/include
 CXXFLAGS ?= -std=c++17 -Wall -Wextra -pedantic
 
-OBJECTS = apple.o board.o direction.o game_engine.o painter.o point.o snake.o main.o
+OBJ_DIR = build/obj
+LIB_DIR = build/lib
+JSON_HEADER = third_party/nlohmann_json/include/nlohmann/json.hpp
+JSON_URL = https://raw.githubusercontent.com/nlohmann/json/v3.12.0/single_include/nlohmann/json.hpp
+APP_OBJECTS = $(OBJ_DIR)/direction.o $(OBJ_DIR)/game_engine.o $(OBJ_DIR)/painter.o $(OBJ_DIR)/main.o
+DATA_LIBS = $(LIB_DIR)/libscore_storage.a $(LIB_DIR)/libsnake.a $(LIB_DIR)/libapple.a $(LIB_DIR)/libboard.a $(LIB_DIR)/libpoint.a
 
-.PHONY: all clean
+.PHONY: all clean SnakeGame
 
 all: SnakeGame
 
-SnakeGame: $(OBJECTS)
-	$(CXX) -o Snake.exe $(OBJECTS)
+SnakeGame: Snake.exe
 
-%.o: %.cpp
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+Snake.exe: $(APP_OBJECTS) $(DATA_LIBS)
+	$(CXX) $(CXXFLAGS) -o $@ $(APP_OBJECTS) $(DATA_LIBS)
+
+$(OBJ_DIR):
+	mkdir -p $@
+
+$(LIB_DIR):
+	mkdir -p $@
+
+$(JSON_HEADER):
+	mkdir -p $(dir $@)
+	curl -L --fail --silent --show-error --output $@ $(JSON_URL)
+
+$(OBJ_DIR)/score_storage.o: $(JSON_HEADER)
+
+$(OBJ_DIR)/%.o: %.cpp | $(OBJ_DIR)
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -I. -c $< -o $@
+
+$(LIB_DIR)/lib%.a: $(OBJ_DIR)/%.o | $(LIB_DIR)
+	$(AR) rcs $@ $<
 
 clean:
-	rm -f *.o *.exe
+	rm -rf build Snake.exe
