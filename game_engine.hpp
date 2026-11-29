@@ -1,3 +1,10 @@
+/**
+ * @file game_engine.hpp
+ * Project: SnakeGame
+ * Author: Dumitru Moscaliuc
+ * Year: 2026
+ * @brief Declară bucla principală și starea jocului.
+ */
 #pragma once
 
 #include <memory>
@@ -10,6 +17,7 @@
 #include "score_storage.hpp"
 #include "snake.hpp"
 
+/** Coordonează inputul, mutarea, coliziunile, desenarea și scorurile. */
 class GameEngine {
     Board _board;
     Snake _snake;
@@ -27,7 +35,10 @@ class GameEngine {
     void RecordScore();
 
 public:
+    /** Construiește o sesiune Snake cu dimensiunea standard a tablei. */
     GameEngine();
+    /** Inițializează generatorul aleator și poziția mărului. */
     void Init();
+    /** Rulează jocul până la coliziune sau până când jucătorul iese. */
     void Run();
 };

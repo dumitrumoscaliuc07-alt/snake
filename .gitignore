@@ -6,6 +6,7 @@
 *.a
 *.so
 build/
+docs/html/
 
 # Visual Studio and editor files
 .vs/

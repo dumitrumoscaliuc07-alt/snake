@@ -1,17 +1,33 @@
-# SnakeGame — Laboratorul 05
+# SnakeGame — Laboratorul 06
 
-Proiectul dezvoltă jocul Snake în C++ prin clase separate pentru poziție, tablă, măr, șarpe, desenare și motorul jocului. Această etapă construiește biblioteci statice pentru clasele de date și folosește biblioteca externă [nlohmann/json 3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0) pentru păstrarea scorurilor în `scores.json`. Makefile descarcă antetul oficial la prima construire; versiunea, suma de control și licența sunt documentate în `third_party/nlohmann_json`.
+**Autor:** Dumitru Moscaliuc
 
-## Reguli și comenzi
+**An:** 2026
 
-- Controlează șarpele cu `W`, `A`, `S`, `D`, apoi apasă Enter.
-- Mănâncă mărul (`*`) pentru a crește scorul și lungimea șarpelui.
-- Jocul se termină când șarpele lovește marginea sau propriul corp.
+## Descrierea proiectului
+
+SnakeGame este o versiune de consolă a jocului Snake, scrisă în C++17. Proiectul separă poziția, tabla, mărul, șarpele, desenarea și motorul jocului în clase și module proprii. Clasele de date sunt construite în biblioteci statice, iar scorurile maxime sunt citite și scrise ca JSON folosind [nlohmann/json 3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0). Makefile descarcă antetul oficial la prima construire; versiunea, suma de control și licența sunt documentate în `third_party/nlohmann_json`.
+
+## Regulile jocului
+
+- Controlează șarpele cu `W`, `A`, `S` sau `D` și apasă Enter după fiecare mutare.
+- Mănâncă mărul (`*`) pentru a obține un punct și a crește șarpele.
+- Jocul se încheie dacă șarpele lovește marginea tablei sau propriul corp.
 - Apasă `Q` pentru a ieși.
+- Cele mai bune zece scoruri distincte sunt păstrate în `scores.json`.
 
-## Construire și rulare
+## Dependențe
 
-Necesită GNU Make, GNU C++17 (MinGW-w64 pe Windows), utilitarul `ar` din aceeași distribuție și `curl` pentru descărcarea dependenței JSON la prima construire.
+- GNU C++17 (MinGW-w64 pe Windows)
+- GNU Make
+- utilitarul `ar`, inclus în distribuția MinGW-w64
+- `curl`, pentru descărcarea antetului JSON la prima construire
+- Doxygen, opțional, pentru generarea documentației HTML
+- [nlohmann/json 3.12.0](https://github.com/nlohmann/json/releases/tag/v3.12.0), utilizată sub licența MIT
+
+## Construirea și rularea
+
+Din directorul proiectului, rulează:
 
 ```sh
 make clean
@@ -19,6 +35,6 @@ make
 ./Snake.exe
 ```
 
-Pe Windows, execută `Snake.exe` din PowerShell sau Command Prompt.
+În Windows, lansează `Snake.exe` din PowerShell sau Command Prompt. `make` construiește bibliotecile statice `libpoint.a`, `libapple.a`, `libboard.a`, `libsnake.a` și `libscore_storage.a` în `build/lib`, apoi le leagă în executabil. `make clean` șterge fișierele generate.
 
-`make` compilează bibliotecile statice `libpoint.a`, `libapple.a`, `libboard.a`, `libsnake.a` și `libscore_storage.a` în `build/lib`, apoi le leagă în aplicație. `make clean` elimină fișierele generate.
+Pentru a genera documentația API, rulează `doxygen Doxyfile`; rezultatul apare în `docs/html`.
