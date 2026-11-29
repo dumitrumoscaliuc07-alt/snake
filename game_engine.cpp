@@ -1,6 +1,7 @@
 #include "game_engine.hpp"
 
 #include <cctype>
+#include <chrono>
 #include <cstdlib>
 #include <ctime>
 #include <algorithm>
@@ -8,7 +9,16 @@
 #include <iostream>
 #include <iterator>
 #include <string>
+#include <thread>
 #include <vector>
+
+#ifdef _WIN32
+#include <conio.h>
+#else
+#include <sys/select.h>
+#include <termios.h>
+#include <unistd.h>
+#endif
 
 namespace {
 bool IsOpposite(Direction first, Direction second)
@@ -17,6 +27,61 @@ bool IsOpposite(Direction first, Direction second)
            (first == Direction::Bottom && second == Direction::Top) ||
            (first == Direction::Left && second == Direction::Right) ||
            (first == Direction::Right && second == Direction::Left);
+}
+
+class TerminalInputMode {
+public:
+#ifdef _WIN32
+    TerminalInputMode() = default;
+    ~TerminalInputMode() = default;
+#else
+    TerminalInputMode() : _changed(false)
+    {
+        if (::isatty(STDIN_FILENO) && ::tcgetattr(STDIN_FILENO, &_original) == 0) {
+            termios raw = _original;
+            raw.c_lflag &= static_cast<tcflag_t>(~(ICANON | ECHO));
+            raw.c_cc[VMIN] = 0;
+            raw.c_cc[VTIME] = 0;
+            _changed = (::tcsetattr(STDIN_FILENO, TCSANOW, &raw) == 0);
+        }
+    }
+
+    ~TerminalInputMode()
+    {
+        if (_changed) {
+            ::tcsetattr(STDIN_FILENO, TCSANOW, &_original);
+        }
+    }
+
+private:
+    termios _original;
+    bool _changed;
+#endif
+};
+
+bool TryReadKey(char& key)
+{
+#ifdef _WIN32
+    if (!_kbhit()) {
+        return false;
+    }
+    int pressed = _getch();
+    if (pressed == 0 || pressed == 224) {
+        _getch();
+        return false;
+    }
+    key = static_cast<char>(pressed);
+    return true;
+#else
+    fd_set readable;
+    FD_ZERO(&readable);
+    FD_SET(STDIN_FILENO, &readable);
+    timeval timeout = {0, 0};
+    if (::select(STDIN_FILENO + 1, &readable, nullptr, nullptr, &timeout) <= 0) {
+        return false;
+    }
+    return ::read(STDIN_FILENO, &key, 1) == 1;
+#endif
 }
 }
 
@@ -34,11 +99,14 @@ void GameEngine::Init()
 
 void GameEngine::Run()
 {
+    [[maybe_unused]] TerminalInputMode inputMode;
+    const std::chrono::milliseconds frameDuration(200);
     while (!_gameOver) {
         Draw();
         ReadInput();
         if (!_gameOver) {
             Update();
+            std::this_thread::sleep_for(frameDuration);
         }
     }
 
@@ -67,21 +135,18 @@ void GameEngine::Draw()
         image[static_cast<std::size_t>(segment.y)][static_cast<std::size_t>(segment.x)] = 'O';
     }
 
-    std::cout << "\n\n";
     _painter->DrawImage(image);
-    _painter->WriteText(Point(0, height + 1), "Scor: " + std::to_string(_score) + " | W A S D + Enter | Q pentru iesire\n");
+    _painter->WriteText(Point(0, height + 1), "Scor: " + std::to_string(_score) + " | W A S D fara Enter | Q pentru iesire\n");
 }
 
 void GameEngine::ReadInput()
 {
-    std::string command;
-    std::cout << "Directie: ";
-    if (!(std::cin >> command) || command.empty()) {
-        _gameOver = true;
+    char pressed = '\0';
+    if (!TryReadKey(pressed)) {
         return;
     }
 
-    const char key = static_cast<char>(std::tolower(static_cast<unsigned char>(command.front())));
+    const char key = static_cast<char>(std::tolower(static_cast<unsigned char>(pressed)));
     Direction requested = _direction;
     if (key == 'w') requested = Direction::Top;
     else if (key == 's') requested = Direction::Bottom;
@@ -146,3 +211,4 @@ void GameEngine::RecordScore()
         std::cout << '\n';
     }
 }
+
